@@ -1,0 +1,10 @@
+{
+  "name": "announce-engine",
+  "version": "0.1.0",
+  "description": "Faculty announcements to structured data: documents, tables and candidate events.",
+  "type": "module",
+  "bin": { "announce-engine": "bin/cli.js" },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "author": "Mohamed Shokr"
+}
