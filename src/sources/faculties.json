@@ -1,0 +1,21 @@
+[
+  {
+    "id": "aswu-sci",
+    "name": "كلية العلوم – جامعة أسوان",
+    "short": "علوم أسوان",
+    "site": "https://sci.aswu.edu.eg/",
+    "adapter": "wordpress",
+    "options": { "perPage": 100, "pages": 2 },
+    "keywordFilter": "امتحان|جدول|محاضر|لجان|ملاحظات|تنبيه|إعلان|هام|تسجيل|نتائج",
+    "note": "مرجع مبدئي: كليات العلوم التي تنشر جداولها كملفات PDF وصور على موقعها."
+  },
+  {
+    "id": "bsu-sci",
+    "name": "كلية العلوم – جامعة بني سويف",
+    "short": "علوم بني سويف",
+    "site": "https://science.bsu.edu.eg/",
+    "adapter": "aspnet",
+    "options": { "listPath": "/NewsArchieve_New1.aspx?cat_id=10" },
+    "note": "موقع ASP.NET؛ يُقرأ من صفحة الأخبار."
+  }
+]
