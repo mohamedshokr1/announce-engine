@@ -51,6 +51,11 @@ posts.sort((a, b) => {
   const ka = kindRank(classifyKind(a.title, a.text)), kb = kindRank(classifyKind(b.title, b.text));
   return ka - kb || (b.publishedAt || '').localeCompare(a.publishedAt || '');
 });
+// A single malformed percent-escape in a source URL used to abort the whole run.
+function safeDecode(url) {
+  try { return decodeURIComponent(String(url || '')); } catch { return String(url || ''); }
+}
+
 const announcements = [];
 let docsUsed = 0;
 
@@ -60,10 +65,10 @@ for (const post of posts) {
   const relevant = !filter || filter.test(post.title);
   if (!relevant && kind === 'general' && post.documents.length === 0) continue;
 
-  let docs = post.documents.filter((d) => !SKIP_DOC.test(decodeURIComponent(d.url)));
+  let docs = post.documents.filter((d) => !SKIP_DOC.test(safeDecode(d.url)));
   if (!docs.length && SCHEDULE_HINT.test(post.title)) {
     const media = await mediaForPost(faculty.site, post.id, { cacheDir });
-    const usable = media.filter((d) => !SKIP_DOC.test(decodeURIComponent(d.url)));
+    const usable = media.filter((d) => !SKIP_DOC.test(safeDecode(d.url)));
     // A post with a pile of images is a photo gallery, not a schedule.
     docs = usable.length > 4 ? usable.filter((d) => d.type === 'pdf') : usable;
   }
