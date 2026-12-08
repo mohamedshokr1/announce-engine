@@ -22,7 +22,7 @@ apt-get install poppler-utils tesseract-ocr tesseract-ocr-ara
 ## Use
 
 ```
-node bin/cli.js --source aswu-sci --out ../faculty-board
+node bin/cli.js --source aswu-sci --out ./out
 ```
 
 Options: `--max-docs 12`, `--max-announcements 24`, `--events prose|table|off`, `--cache .cache`.

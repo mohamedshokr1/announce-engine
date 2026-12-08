@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // announce-engine: faculty announcements -> documents -> rows -> events -> data.json
 import fs from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchBinary } from '../src/http.js';
@@ -15,6 +16,37 @@ const arg = (name, def = null) => {
   const i = process.argv.indexOf(`--${name}`);
   return i > -1 ? process.argv[i + 1] : def;
 };
+
+const USAGE = `announce-engine — faculty announcements into a data.json
+
+  node bin/cli.js --source <id> [options]
+
+  --source <id>            faculty id from src/sources/faculties.json
+  --out <dir>              output directory (default ./out)
+  --cache <dir>            page cache directory (default .cache, kept one hour)
+  --max-docs <n>           documents read per post (default 10)
+  --max-rows <n>           table rows kept per document (default 60)
+  --max-announcements <n>  announcements kept (default 24)
+  --events prose|table|off how dates are read (default prose)
+  -h, --help               show this text
+
+Needs poppler-utils (pdftotext, pdftoppm) and tesseract-ocr with Arabic.`;
+
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  console.log(USAGE);
+  process.exit(0);
+}
+
+// Reading documents is the whole point of the run, so a missing tool is said
+// now, before any page is fetched, instead of failing halfway through.
+for (const [bin, hint] of [['pdftotext', 'poppler-utils'], ['tesseract', 'tesseract-ocr + tesseract-ocr-ara']]) {
+  try {
+    execFileSync(bin, ['-v'], { stdio: 'ignore' });
+  } catch {
+    console.error(`[engine] ${bin} is missing. Install ${hint} first.`);
+    process.exit(1);
+  }
+}
 
 const sourceId = arg('source', registry[0].id);
 const outDir = arg('out', './out');
